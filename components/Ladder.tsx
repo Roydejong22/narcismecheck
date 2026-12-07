@@ -17,7 +17,7 @@ export default function Ladder({ active, compact = false }: { active?: Rung; com
             className={`flex items-center gap-3 rounded-btn border px-3 ${compact ? "h-10 text-sm" : "h-12"} ${
               isActive ? "border-accent bg-accent-soft text-navy" : "border-line bg-surface text-ink"
             }`}
-            style={{ marginLeft: `${(5 - step.rung) * 5}%` }}
+            style={{ marginLeft: `${(5 - step.rung) * 4}%` }}
           >
             <span
               className={`flex size-6 shrink-0 items-center justify-center rounded-md text-xs font-semibold tabular-nums ${
@@ -26,8 +26,8 @@ export default function Ladder({ active, compact = false }: { active?: Rung; com
             >
               {step.rung}
             </span>
-            <span className={isActive ? "font-semibold" : ""}>{step.label}</span>
-            <span className={`ml-auto text-xs tabular-nums ${isActive ? "font-semibold text-accent" : "text-muted"}`}>
+            <span className={`truncate whitespace-nowrap ${isActive ? "font-semibold" : ""}`}>{step.label}</span>
+            <span className={`ml-auto shrink-0 text-xs whitespace-nowrap tabular-nums ${isActive ? "font-semibold text-accent" : "hidden text-muted sm:inline"}`}>
               {isActive ? "Jouw uitslag" : step.range}
             </span>
           </li>
