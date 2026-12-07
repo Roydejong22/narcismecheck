@@ -25,6 +25,7 @@ import {
   RED_FLAG_EXPLANATIONS,
   REPORT_CLOSING,
   REPORT_INTRO,
+  REPORT_PDF_NOTE,
   REPORT_PREVIEW,
   RUNG_MEANING,
   RUNG_MEANING_TITLE,
@@ -65,6 +66,9 @@ export default function NarcismeRapport({ result, siteUrl }: Props) {
             {REPORT_INTRO.paragraphs.map((t) => (
               <Text key={t} style={p}>{t}</Text>
             ))}
+            <Text style={{ ...p, backgroundColor: c.accentSoft, borderRadius: 10, padding: "10px 14px", color: c.navy, margin: "4px 0 0" }}>
+              {REPORT_PDF_NOTE}
+            </Text>
           </Section>
 
           {/* Totaalscore + ladder */}

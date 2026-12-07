@@ -11,6 +11,11 @@ export const REPORT_SUBJECT = "Jouw Narcisme Rapport van narcismecheck.nl";
 export const REPORT_PREVIEW =
   "Je volledige uitslag: je score op de narcisme-ladder, uitleg per categorie en wat je nu kunt doen.";
 
+// PDF-bijlage bij de mail
+export const REPORT_PDF_FILENAME = "Narcisme-Rapport.pdf";
+export const REPORT_PDF_NOTE =
+  "Je rapport zit ook als PDF in de bijlage van deze mail, zodat je het kunt bewaren of later rustig teruglezen.";
+
 // 1. Persoonlijke opening
 export const REPORT_INTRO = {
   greeting: "Hoi,",
