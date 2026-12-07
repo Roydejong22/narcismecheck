@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       <p>
         Je antwoorden op de check worden alleen in je eigen browser bewaard (localStorage). Als je het rapport koopt,
         sturen we je antwoorden als een reeks cijfers mee met je betaling, zodat we je rapport kunnen opstellen. We
-        vragen en bewaren nooit de naam of andere gegevens van je (ex-)partner.
+        vragen en bewaren nooit de naam of andere gegevens van je (ex-)partner of familielid.
       </p>
       <p>Daarnaast verwerken we je e-mailadres en, bij een aankoop, je betaalgegevens.</p>
       <h2>Waarvoor gebruiken we ze?</h2>

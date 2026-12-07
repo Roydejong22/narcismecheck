@@ -4,8 +4,8 @@ import { ButtonLink, Eyebrow } from "@/components/ui";
 import { SOCIAL_PROOF } from "@/lib/site-content";
 
 const bullets = [
-  "Of het gedrag van je (ex-)partner past bij bekende narcistische patronen",
-  "Op welke trede van de narcisme-ladder je partner ongeveer staat",
+  "Of het gedrag van je partner, ex of familielid past bij narcistische patronen",
+  "Op welke trede van de narcisme-ladder die persoon ongeveer staat",
   "Welk patroon het sterkst naar voren komt, van gaslighting tot het hot-cold patroon",
 ];
 
@@ -18,11 +18,11 @@ export default function Home() {
         <div className="flex flex-col gap-[clamp(1rem,3svh,2rem)]">
           <div className="space-y-[clamp(0.5rem,1.6svh,1rem)]">
             <Eyebrow>Anoniem · 20 vragen</Eyebrow>
-            <h1 className="text-[clamp(2.25rem,min(8.5vw,7.4svh),4rem)] leading-[1.05] font-bold tracking-[-0.03em]">
-              Is jouw partner een narcist?
+            <h1 className="text-[clamp(1.75rem,min(7.6vw,5.4svh),3.5rem)] leading-[1.08] text-balance font-bold tracking-[-0.03em]">
+              Ligt het aan mij, of is mijn (ex-)partner een narcist?
             </h1>
             <p className="text-[clamp(1.0625rem,2.4svh,1.25rem)] leading-relaxed font-medium text-muted">
-              Doe de check in 3 minuten.
+              Ook als het om een familielid gaat. Doe de check in 3 minuten.
             </p>
           </div>
 
@@ -53,7 +53,7 @@ export default function Home() {
           <h2 className="text-2xl font-bold tracking-[-0.02em] sm:text-3xl">Je gevoel serieus nemen</h2>
           <p className="leading-relaxed text-ink">
             Twijfel je vaak aan jezelf na een ruzie? Loop je op eieren? Je bent niet de enige. Deze check helpt je om
-            patronen te herkennen en zet je ervaringen op een rij. We vragen niet naar de naam van je partner.
+            patronen te herkennen en zet je ervaringen op een rij. We vragen nooit naar de naam van je partner, ex of familielid.
           </p>
         </div>
       </section>

@@ -12,7 +12,7 @@ export const COMPANY = {
 };
 export const PRICE_LABEL = "€9,95";
 export const PRICE_CENTS = 995;
-export const QUIZ_VERSION = "1";
+export const QUIZ_VERSION = "2"; // 2: keuze partner / ex / familielid
 
 export const DISCLAIMER =
   "Deze check is gebaseerd op jouw eigen waarnemingen en is geen medische of psychologische diagnose. Alleen een bevoegde professional kan een persoonlijkheidsstoornis vaststellen. Het rapport helpt je patronen te herkennen en je gevoel serieus te nemen.";

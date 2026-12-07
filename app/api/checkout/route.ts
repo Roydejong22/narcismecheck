@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { EMAIL_PATTERN, getStripe, STRIPE_APP_TAG } from "@/lib/server";
+import { isRelation } from "@/lib/relations";
 import { isValidAnswerString } from "@/lib/scoring";
 import { PRICE_CENTS, QUIZ_VERSION } from "@/lib/site-content";
 import { getRequestOrigin } from "@/lib/site-url";
@@ -7,15 +8,15 @@ import { getRequestOrigin } from "@/lib/site-url";
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
-  let body: { answers?: unknown; email?: unknown; waiver?: unknown };
+  let body: { answers?: unknown; relation?: unknown; email?: unknown; waiver?: unknown };
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ error: "Ongeldig verzoek" }, { status: 400 });
   }
 
-  const { answers, email, waiver } = body;
-  if (!isValidAnswerString(answers)) {
+  const { answers, relation, email, waiver } = body;
+  if (!isValidAnswerString(answers) || !isRelation(relation)) {
     return NextResponse.json({ error: "De quiz is niet volledig ingevuld." }, { status: 400 });
   }
   if (typeof email !== "string" || !EMAIL_PATTERN.test(email.trim())) {
@@ -57,6 +58,7 @@ export async function POST(req: Request) {
         // herkent de webhook alleen de eigen betalingen.
         app: STRIPE_APP_TAG,
         answers,
+        relation,
         v: QUIZ_VERSION,
         // Bewijs dat de klant afstand deed van het herroepingsrecht (digitale inhoud)
         waiver_accepted_at: new Date().toISOString(),

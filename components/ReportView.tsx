@@ -4,19 +4,12 @@ import { card } from "@/components/ui";
 import {
   CATEGORIES_INTRO,
   CATEGORIES_TITLE,
-  CATEGORY_CONTENT,
+  getReportCopy,
   HELP,
-  NEXT_STEPS,
   NEXT_STEPS_TITLE,
   RED_FLAGS_INTRO,
-  RED_FLAGS_NONE,
   RED_FLAGS_TITLE,
-  RED_FLAG_EXPLANATIONS,
-  REPORT_CLOSING,
-  REPORT_INTRO,
-  RUNG_MEANING,
   RUNG_MEANING_TITLE,
-  TOTAL_SCORE_TEXT,
   TOTAL_SCORE_TITLE,
 } from "@/lib/report-content";
 import type { ScoreResult } from "@/lib/scoring";
@@ -31,6 +24,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 }
 
 export default function ReportView({ result }: { result: ScoreResult }) {
+  const t = getReportCopy(result.relation);
   const rungLabel = LADDER[result.rung - 1].label;
   const topCategory = result.categories.find((c) => c.id === result.topCategory)!;
 
@@ -52,7 +46,7 @@ export default function ReportView({ result }: { result: ScoreResult }) {
           <Ladder active={result.rung} compact />
         </div>
         <div className="space-y-4 lg:col-start-1 lg:row-start-2">
-          <p className="leading-relaxed text-ink">{TOTAL_SCORE_TEXT}</p>
+          <p className="leading-relaxed text-ink">{t.totalScoreText}</p>
           <div className="rounded-btn bg-accent-soft px-4 py-3">
             <p className="text-sm text-muted">Sterkste patroon</p>
             <p className="font-semibold text-navy">
@@ -64,8 +58,8 @@ export default function ReportView({ result }: { result: ScoreResult }) {
 
       {/* Persoonlijke opening */}
       <section className={`${card} space-y-3 p-5 sm:p-8`}>
-        <p className="font-semibold text-navy">{REPORT_INTRO.greeting}</p>
-        {REPORT_INTRO.paragraphs.map((t) => (
+        <p className="font-semibold text-navy">{t.intro.greeting}</p>
+        {t.intro.paragraphs.map((t) => (
           <p key={t} className="leading-relaxed text-ink">
             {t}
           </p>
@@ -91,10 +85,10 @@ export default function ReportView({ result }: { result: ScoreResult }) {
                     style={{ width: `${Math.max(cat.percent, 2)}%` }}
                   />
                 </div>
-                <p className="leading-relaxed text-ink">{CATEGORY_CONTENT[cat.id].explanation}</p>
+                <p className="leading-relaxed text-ink">{t.categories[cat.id].explanation}</p>
                 <p className="leading-relaxed text-ink">
-                  <span className="font-semibold text-navy">In een relatie: </span>
-                  {CATEGORY_CONTENT[cat.id].inRelationship}
+                  <span className="font-semibold text-navy">{t.inPracticeLabel} </span>
+                  {t.categories[cat.id].inPractice}
                 </p>
               </div>
             );
@@ -106,7 +100,7 @@ export default function ReportView({ result }: { result: ScoreResult }) {
       <section className={`${card} p-5 sm:p-8`}>
         <SectionTitle>{RED_FLAGS_TITLE}</SectionTitle>
         {result.redFlags.length === 0 ? (
-          <p className="mt-2 leading-relaxed text-ink">{RED_FLAGS_NONE}</p>
+          <p className="mt-2 leading-relaxed text-ink">{t.redFlagsNone}</p>
         ) : (
           <>
             <p className="mt-2 leading-relaxed text-muted">{RED_FLAGS_INTRO}</p>
@@ -119,7 +113,7 @@ export default function ReportView({ result }: { result: ScoreResult }) {
                       &ldquo;{flag.text}&rdquo;{" "}
                       <span className="font-medium whitespace-nowrap text-accent">({ANSWER_OPTIONS[flag.answer].label})</span>
                     </p>
-                    <p className="leading-relaxed text-ink">{RED_FLAG_EXPLANATIONS[flag.id]}</p>
+                    <p className="leading-relaxed text-ink">{t.redFlagExplanations[flag.id]}</p>
                   </div>
                 </li>
               ))}
@@ -131,7 +125,7 @@ export default function ReportView({ result }: { result: ScoreResult }) {
       {/* Wat betekent dit */}
       <section className={`${card} space-y-3 p-5 sm:p-8`}>
         <SectionTitle>{RUNG_MEANING_TITLE}</SectionTitle>
-        {RUNG_MEANING[result.rung].map((t) => (
+        {t.rungMeaning[result.rung].map((t) => (
           <p key={t} className="leading-relaxed text-ink">
             {t}
           </p>
@@ -142,7 +136,7 @@ export default function ReportView({ result }: { result: ScoreResult }) {
       <section className={`${card} p-5 sm:p-8`}>
         <SectionTitle>{NEXT_STEPS_TITLE}</SectionTitle>
         <ol className="mt-6 space-y-5">
-          {NEXT_STEPS.map((step, i) => (
+          {t.nextSteps.map((step, i) => (
             <li key={step.title} className="flex gap-4">
               <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-sm font-bold text-accent tabular-nums">
                 {i + 1}
@@ -182,7 +176,7 @@ export default function ReportView({ result }: { result: ScoreResult }) {
       </section>
 
       <section className="space-y-1 px-1 pt-2 leading-relaxed text-ink">
-        {REPORT_CLOSING.map((t) => (
+        {t.closing.map((t) => (
           <p key={t}>{t}</p>
         ))}
       </section>

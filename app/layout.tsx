@@ -9,9 +9,9 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
-const title = "Narcisme Check – Is jouw partner een narcist? | narcismecheck.nl";
+const title = "Narcisme Check – Ligt het aan mij, of is mijn (ex-)partner een narcist? | narcismecheck.nl";
 const description =
-  "Herken jij narcistisch gedrag bij je (ex-)partner? Doe de check in 3 minuten: 20 herkenbare stellingen over manipulatie, gaslighting, controle en het hot-cold patroon.";
+  "Herken jij narcistisch gedrag bij je partner, ex of een familielid? Doe de check in 3 minuten: 20 herkenbare stellingen over manipulatie, gaslighting, controle en het hot-cold patroon.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),

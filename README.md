@@ -1,8 +1,8 @@
 # narcismecheck.nl
 
-Quiz funnel: landingspagina → quiz (20 stellingen) → e-mail → teaser-resultaat → Stripe Checkout (€9,95) → het rapport gaat automatisch per e-mail via Resend.
+Quiz funnel: landingspagina → keuze (partner, ex of familielid) → quiz (20 stellingen) → e-mail → teaser-resultaat → Stripe Checkout (€9,95) → het rapport gaat automatisch per e-mail via Resend.
 
-Gebouwd met Next.js (App Router), TypeScript, Tailwind CSS, Stripe en Resend met React Email. Er is geen database: de antwoorden gaan als string van 20 cijfers mee in de metadata van de Stripe Checkout Session, en de webhook berekent de score.
+Gebouwd met Next.js (App Router), TypeScript, Tailwind CSS, Stripe en Resend met React Email. Er is geen database: de antwoorden gaan als string van 20 cijfers mee in de metadata van de Stripe Checkout Session, samen met de keuze (`relation`: `partner`, `ex` of `familie`). De webhook en de bedankpagina berekenen daarmee de score en kiezen de juiste teksten.
 
 ## Waar staat wat?
 
@@ -10,9 +10,10 @@ Gebouwd met Next.js (App Router), TypeScript, Tailwind CSS, Stripe en Resend met
 | --- | --- |
 | `app/globals.css` | **Design tokens**: merkkleuren (`navy`, `accent`, `accent-soft`, `section`, `ink`, `muted`, `line`), radius (`rounded-btn` 10px, `rounded-card` 14px) en breedte (`max-w-site` 1140px) |
 | `components/ui.tsx` | Herbruikbare knoppen, cards, invoervelden en paginalayouts. Gebruik deze voor nieuwe pagina's |
-| `lib/report-content.ts` | **Alle rapportteksten**: opening, uitleg per categorie, rode vlaggen, de 5 varianten van "Wat betekent dit?", vervolgstappen en hulp |
+| `lib/report-content.ts` | **Alle rapportteksten**, per relatie (partner, ex, familielid): opening, uitleg per categorie, rode vlaggen, de 5 varianten van "Wat betekent dit?", vervolgstappen en hulp |
+| `lib/relations.ts` | De drie keuzes aan het begin van de quiz, met hun labels |
 | `lib/site-content.ts` | Korte gedeelde teksten: namen van categorieën en treden, disclaimer, prijs, social proof-regel |
-| `lib/questions.ts` | De 20 stellingen. Wijzig je de volgorde of vragen? Verhoog dan `QUIZ_VERSION` in `site-content.ts` |
+| `lib/questions.ts` | De 20 stellingen, elk in drie versies (partner, ex, familielid). Wijzig je de volgorde of vragen? Verhoog dan `QUIZ_VERSION` in `site-content.ts` |
 | `lib/scoring.ts` | Scoreberekening (totaal, %, trede, categorieën, rode vlaggen) |
 | `emails/NarcismeRapport.tsx` | De e-mailtemplate (React Email) |
 | `app/api/checkout` | Maakt de Stripe Checkout Session aan |

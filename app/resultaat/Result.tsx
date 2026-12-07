@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Ladder from "@/components/Ladder";
 import { card, checkbox, Eyebrow, IdealBadge, LockNote, primaryButton, textLink } from "@/components/ui";
+import { RELATION_LABELS, type Relation } from "@/lib/relations";
 import { PRICE_LABEL } from "@/lib/site-content";
-import { loadAnswerString, loadEmail } from "@/lib/storage";
+import { loadAnswerString, loadEmail, loadRelation } from "@/lib/storage";
 
 // De volledige uitslag zit achter de paywall. De score wordt hier bewust NIET
 // berekend: alles wat geblurd is, is opvulling zonder echte gegevens, zodat de
@@ -14,17 +15,18 @@ import { loadAnswerString, loadEmail } from "@/lib/storage";
 
 export default function Result() {
   const router = useRouter();
-  const [data, setData] = useState<{ answers: string; email: string } | null>(null);
+  const [data, setData] = useState<{ answers: string; relation: Relation; email: string } | null>(null);
   const [waiver, setWaiver] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const answers = loadAnswerString();
-    if (!answers) return router.replace("/quiz");
+    const relation = loadRelation();
+    if (!answers || !relation) return router.replace("/quiz");
     const email = loadEmail();
     if (!email) return router.replace("/resultaat-email");
-    setData({ answers, email });
+    setData({ answers, relation, email });
   }, [router]);
 
   if (!data) return <div className="screen-fill" aria-busy="true" />;
@@ -37,7 +39,7 @@ export default function Result() {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ answers: data.answers, email: data.email, waiver }),
+        body: JSON.stringify({ answers: data.answers, relation: data.relation, email: data.email, waiver }),
       });
       const json = await res.json();
       if (!res.ok || !json.url) throw new Error(json.error);
@@ -60,7 +62,7 @@ export default function Result() {
               Je uitslag staat klaar
             </h1>
             <p className="leading-relaxed font-medium text-muted">
-              Op welke trede van de narcisme-ladder staat je partner? Je ziet het in je volledige rapport.
+              Op welke trede van de narcisme-ladder staat {RELATION_LABELS[data.relation].subject}? Je ziet het in je volledige rapport.
             </p>
           </div>
 
@@ -128,7 +130,7 @@ export default function Result() {
                   <div className={`h-1.5 rounded-full bg-navy/20 ${w}`} />
                 </div>
                 <p className="text-sm text-ink">
-                  Uitleg over wat dit gedrag inhoudt en hoe het eruitziet in een relatie, met voorbeelden uit het dagelijks leven.
+                  Uitleg over wat dit gedrag inhoudt en hoe het eruitziet in de praktijk, met voorbeelden uit het dagelijks leven.
                 </p>
               </div>
             ))}

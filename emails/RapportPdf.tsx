@@ -2,19 +2,12 @@ import { Document, Image, Page, StyleSheet, Text, View } from "@react-pdf/render
 import {
   CATEGORIES_INTRO,
   CATEGORIES_TITLE,
-  CATEGORY_CONTENT,
+  getReportCopy,
   HELP,
-  NEXT_STEPS,
   NEXT_STEPS_TITLE,
   RED_FLAGS_INTRO,
-  RED_FLAGS_NONE,
   RED_FLAGS_TITLE,
-  RED_FLAG_EXPLANATIONS,
-  REPORT_CLOSING,
-  REPORT_INTRO,
-  RUNG_MEANING,
   RUNG_MEANING_TITLE,
-  TOTAL_SCORE_TEXT,
   TOTAL_SCORE_TITLE,
 } from "../lib/report-content";
 import type { ScoreResult } from "../lib/scoring";
@@ -64,6 +57,7 @@ const s = StyleSheet.create({
 type Props = { result: ScoreResult; logo: Buffer; createdAt: Date };
 
 export default function RapportPdf({ result, logo, createdAt }: Props) {
+  const t = getReportCopy(result.relation);
   const rungLabel = LADDER[result.rung - 1].label;
   const dateLabel = createdAt.toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Amsterdam" });
 
@@ -93,8 +87,8 @@ export default function RapportPdf({ result, logo, createdAt }: Props) {
         </View>
 
         <Text style={s.h1}>Jouw Narcisme Rapport</Text>
-        <Text style={s.p}>{REPORT_INTRO.greeting}</Text>
-        {REPORT_INTRO.paragraphs.map((t) => (
+        <Text style={s.p}>{t.intro.greeting}</Text>
+        {t.intro.paragraphs.map((t) => (
           <Text key={t} style={s.p}>
             {t}
           </Text>
@@ -106,7 +100,7 @@ export default function RapportPdf({ result, logo, createdAt }: Props) {
             <Text style={[s.muted, { fontFamily: "Helvetica-Bold", fontSize: 9, marginBottom: 6 }]}>{TOTAL_SCORE_TITLE}</Text>
             <Text style={s.score}>{result.percent}%</Text>
             <Text style={[s.h3, { marginTop: 6, marginBottom: 8 }]}>{rungLabel}</Text>
-            <Text style={[s.muted, { fontSize: 9.5 }]}>{TOTAL_SCORE_TEXT}</Text>
+            <Text style={[s.muted, { fontSize: 9.5 }]}>{t.totalScoreText}</Text>
           </View>
           <View style={{ flex: 1.1 }}>
             {[...LADDER].reverse().map((step) => {
@@ -143,10 +137,10 @@ export default function RapportPdf({ result, logo, createdAt }: Props) {
                 <View style={s.barTrack}>
                   <View style={[s.bar, { width: `${Math.max(cat.percent, 2)}%`, backgroundColor: isTop ? c.accent : "#c3c7d3" }]} />
                 </View>
-                <Text style={s.p}>{CATEGORY_CONTENT[cat.id].explanation}</Text>
+                <Text style={s.p}>{t.categories[cat.id].explanation}</Text>
                 <Text style={s.p}>
-                  <Text style={{ fontFamily: "Helvetica-Bold", color: c.navy }}>In een relatie: </Text>
-                  {CATEGORY_CONTENT[cat.id].inRelationship}
+                  <Text style={{ fontFamily: "Helvetica-Bold", color: c.navy }}>{t.inPracticeLabel} </Text>
+                  {t.categories[cat.id].inPractice}
                 </Text>
               </View>
             );
@@ -157,7 +151,7 @@ export default function RapportPdf({ result, logo, createdAt }: Props) {
         <View style={s.section}>
           <Text style={s.h2}>{RED_FLAGS_TITLE}</Text>
           {result.redFlags.length === 0 ? (
-            <Text style={s.p}>{RED_FLAGS_NONE}</Text>
+            <Text style={s.p}>{t.redFlagsNone}</Text>
           ) : (
             <>
               <Text style={[s.p, s.muted, { marginBottom: 10 }]}>{RED_FLAGS_INTRO}</Text>
@@ -166,7 +160,7 @@ export default function RapportPdf({ result, logo, createdAt }: Props) {
                   <Text style={{ fontFamily: "Helvetica-Bold", color: c.navy }}>
                     “{flag.text}” <Text style={{ color: c.accent }}>({ANSWER_OPTIONS[flag.answer].label})</Text>
                   </Text>
-                  <Text style={{ marginTop: 2 }}>{RED_FLAG_EXPLANATIONS[flag.id]}</Text>
+                  <Text style={{ marginTop: 2 }}>{t.redFlagExplanations[flag.id]}</Text>
                 </View>
               ))}
             </>
@@ -176,7 +170,7 @@ export default function RapportPdf({ result, logo, createdAt }: Props) {
         {/* Wat betekent dit */}
         <View style={s.section} wrap={false}>
           <Text style={s.h2}>{RUNG_MEANING_TITLE}</Text>
-          {RUNG_MEANING[result.rung].map((t) => (
+          {t.rungMeaning[result.rung].map((t) => (
             <Text key={t} style={s.p}>
               {t}
             </Text>
@@ -186,7 +180,7 @@ export default function RapportPdf({ result, logo, createdAt }: Props) {
         {/* Vervolgstappen */}
         <View style={s.section}>
           <Text style={s.h2}>{NEXT_STEPS_TITLE}</Text>
-          {NEXT_STEPS.map((step, i) => (
+          {t.nextSteps.map((step, i) => (
             <View key={step.title} style={{ flexDirection: "row", marginTop: 8 }} wrap={false}>
               <View style={s.stepNumber}>
                 <Text style={s.stepNumberText}>{i + 1}</Text>
@@ -211,7 +205,7 @@ export default function RapportPdf({ result, logo, createdAt }: Props) {
         </View>
 
         <View style={s.section} wrap={false}>
-          {REPORT_CLOSING.map((t) => (
+          {t.closing.map((t) => (
             <Text key={t}>{t}</Text>
           ))}
         </View>

@@ -1,4 +1,5 @@
-import { QUESTIONS, QUESTION_COUNT, type Question } from "./questions";
+import { QUESTIONS, QUESTION_COUNT } from "./questions";
+import type { Relation } from "./relations";
 import { CATEGORIES, type CategoryId, type Rung } from "./site-content";
 
 const MAX_PER_QUESTION = 4;
@@ -23,16 +24,19 @@ export function percentToRung(percent: number): Rung {
 
 export type CategoryScore = { id: CategoryId; percent: number };
 
+export type RedFlag = { id: string; category: CategoryId; text: string; answer: number };
+
 export type ScoreResult = {
+  relation: Relation; // over wie de check ging
   total: number; // 0–80
   percent: number; // 0–100
   rung: Rung;
   categories: CategoryScore[]; // in vaste volgorde, zie CATEGORIES
   topCategory: CategoryId;
-  redFlags: (Question & { answer: number })[]; // "Vaak" (3) of "Altijd" (4)
+  redFlags: RedFlag[]; // "Vaak" (3) of "Altijd" (4), met de stelling zoals de bezoeker hem zag
 };
 
-export function scoreAnswers(answers: string): ScoreResult {
+export function scoreAnswers(answers: string, relation: Relation = "partner"): ScoreResult {
   const values = parseAnswers(answers);
   const total = values.reduce((sum, v) => sum + v, 0);
   const percent = Math.round((total / (QUESTION_COUNT * MAX_PER_QUESTION)) * 100);
@@ -46,7 +50,9 @@ export function scoreAnswers(answers: string): ScoreResult {
   // Bij gelijke score wint de eerste categorie in de lijst.
   const topCategory = categories.reduce((best, c) => (c.percent > best.percent ? c : best)).id;
 
-  const redFlags = QUESTIONS.map((q, i) => ({ ...q, answer: values[i] })).filter((q) => q.answer >= 3);
+  const redFlags = QUESTIONS.map((q, i) => ({ id: q.id, category: q.category, text: q.text[relation], answer: values[i] })).filter(
+    (q) => q.answer >= 3,
+  );
 
-  return { total, percent, rung: percentToRung(percent), categories, topCategory, redFlags };
+  return { relation, total, percent, rung: percentToRung(percent), categories, topCategory, redFlags };
 }

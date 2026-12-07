@@ -5,6 +5,7 @@ import { renderToBuffer } from "@react-pdf/renderer";
 import type Stripe from "stripe";
 import NarcismeRapport from "@/emails/NarcismeRapport";
 import RapportPdf from "@/emails/RapportPdf";
+import { isRelation } from "./relations";
 import { REPORT_PDF_FILENAME, REPORT_SUBJECT } from "./report-content";
 import { isValidAnswerString, scoreAnswers, type ScoreResult } from "./scoring";
 import { getFromEmail, getResend, getStripe, STRIPE_APP_TAG } from "./server";
@@ -28,10 +29,12 @@ export function reportFromSession(session: Stripe.Checkout.Session): ReportLooku
 
   const answers = session.metadata?.answers;
   if (!isValidAnswerString(answers) || !email) return { status: "not_found" };
+  // Betalingen van vóór de keuze partner / ex / familielid gingen altijd over de partner.
+  const relation = isRelation(session.metadata?.relation) ? session.metadata.relation : "partner";
 
   return {
     status: "paid",
-    report: { sessionId: session.id, email, result: scoreAnswers(answers), createdAt: new Date(session.created * 1000) },
+    report: { sessionId: session.id, email, result: scoreAnswers(answers, relation), createdAt: new Date(session.created * 1000) },
   };
 }
 

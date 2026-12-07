@@ -15,21 +15,14 @@ import type { CSSProperties } from "react";
 import {
   CATEGORIES_INTRO,
   CATEGORIES_TITLE,
-  CATEGORY_CONTENT,
+  getReportCopy,
   HELP,
-  NEXT_STEPS,
   NEXT_STEPS_TITLE,
   RED_FLAGS_INTRO,
-  RED_FLAGS_NONE,
-  RED_FLAGS_TITLE,
-  RED_FLAG_EXPLANATIONS,
-  REPORT_CLOSING,
-  REPORT_INTRO,
+  RED_FLAGS_TITLE,
   REPORT_PDF_NOTE,
   REPORT_PREVIEW,
-  RUNG_MEANING,
   RUNG_MEANING_TITLE,
-  TOTAL_SCORE_TEXT,
   TOTAL_SCORE_TITLE,
 } from "../lib/report-content";
 import { ANSWER_OPTIONS, CATEGORY_NAME, LADDER } from "../lib/site-content";
@@ -49,6 +42,7 @@ const c = {
 };
 
 export default function NarcismeRapport({ result, siteUrl }: Props) {
+  const t = getReportCopy(result.relation);
   return (
     <Html lang="nl">
       <Head />
@@ -62,8 +56,8 @@ export default function NarcismeRapport({ result, siteUrl }: Props) {
             <Heading as="h1" style={{ fontSize: 26, lineHeight: "32px", margin: "0 0 16px", color: c.navy, fontWeight: 700 }}>
               Jouw Narcisme Rapport
             </Heading>
-            <Text style={p}>{REPORT_INTRO.greeting}</Text>
-            {REPORT_INTRO.paragraphs.map((t) => (
+            <Text style={p}>{t.intro.greeting}</Text>
+            {t.intro.paragraphs.map((t) => (
               <Text key={t} style={p}>{t}</Text>
             ))}
             <Text style={{ ...p, backgroundColor: c.accentSoft, borderRadius: 10, padding: "10px 14px", color: c.navy, margin: "4px 0 0" }}>
@@ -77,7 +71,7 @@ export default function NarcismeRapport({ result, siteUrl }: Props) {
             <Text style={{ fontSize: 48, fontWeight: 700, color: c.accent, margin: "0 0 4px", lineHeight: "52px" }}>
               {result.percent}%
             </Text>
-            <Text style={{ ...p, marginTop: 0 }}>{TOTAL_SCORE_TEXT}</Text>
+            <Text style={{ ...p, marginTop: 0 }}>{t.totalScoreText}</Text>
             {[...LADDER].reverse().map((step) => {
               const active = step.rung === result.rung;
               return (
@@ -120,10 +114,10 @@ export default function NarcismeRapport({ result, siteUrl }: Props) {
                     }}
                   />
                 </div>
-                <Text style={p}>{CATEGORY_CONTENT[cat.id].explanation}</Text>
+                <Text style={p}>{t.categories[cat.id].explanation}</Text>
                 <Text style={{ ...p, color: c.soft }}>
-                  <strong>In een relatie: </strong>
-                  {CATEGORY_CONTENT[cat.id].inRelationship}
+                  <strong>{t.inPracticeLabel} </strong>
+                  {t.categories[cat.id].inPractice}
                 </Text>
               </div>
             ))}
@@ -133,7 +127,7 @@ export default function NarcismeRapport({ result, siteUrl }: Props) {
           <Section style={card}>
             <Heading as="h2" style={h2}>{RED_FLAGS_TITLE}</Heading>
             {result.redFlags.length === 0 ? (
-              <Text style={p}>{RED_FLAGS_NONE}</Text>
+              <Text style={p}>{t.redFlagsNone}</Text>
             ) : (
               <>
                 <Text style={p}>{RED_FLAGS_INTRO}</Text>
@@ -143,7 +137,7 @@ export default function NarcismeRapport({ result, siteUrl }: Props) {
                       &ldquo;{flag.text}&rdquo;{" "}
                       <span style={{ color: c.accent, fontWeight: 400 }}>({ANSWER_OPTIONS[flag.answer].label})</span>
                     </Text>
-                    <Text style={{ ...p, color: c.soft, margin: "4px 0 0" }}>{RED_FLAG_EXPLANATIONS[flag.id]}</Text>
+                    <Text style={{ ...p, color: c.soft, margin: "4px 0 0" }}>{t.redFlagExplanations[flag.id]}</Text>
                   </div>
                 ))}
               </>
@@ -153,7 +147,7 @@ export default function NarcismeRapport({ result, siteUrl }: Props) {
           {/* Wat betekent dit */}
           <Section style={card}>
             <Heading as="h2" style={h2}>{RUNG_MEANING_TITLE}</Heading>
-            {RUNG_MEANING[result.rung].map((t) => (
+            {t.rungMeaning[result.rung].map((t) => (
               <Text key={t} style={p}>{t}</Text>
             ))}
           </Section>
@@ -161,7 +155,7 @@ export default function NarcismeRapport({ result, siteUrl }: Props) {
           {/* Vervolgstappen */}
           <Section style={card}>
             <Heading as="h2" style={h2}>{NEXT_STEPS_TITLE}</Heading>
-            {NEXT_STEPS.map((step, i) => (
+            {t.nextSteps.map((step, i) => (
               <div key={step.title} style={{ marginBottom: 12 }}>
                 <Text style={{ ...p, fontWeight: 700, margin: "12px 0 2px" }}>
                   {i + 1}. {step.title}
@@ -181,7 +175,7 @@ export default function NarcismeRapport({ result, siteUrl }: Props) {
           </Section>
 
           <Section style={{ padding: "8px 4px" }}>
-            {REPORT_CLOSING.map((t) => (
+            {t.closing.map((t) => (
               <Text key={t} style={p}>{t}</Text>
             ))}
             <Hr style={{ borderColor: c.line, margin: "24px 0" }} />
