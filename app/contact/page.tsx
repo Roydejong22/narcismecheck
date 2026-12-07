@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { TextPage } from "@/components/ui";
+import { COMPANY } from "@/lib/site-content";
 
 export const metadata: Metadata = { title: "Contact | narcismecheck.nl" };
 
@@ -11,7 +12,7 @@ export default function ContactPage() {
       <p>
         E-mail: <a href="mailto:info@narcismecheck.nl">info@narcismecheck.nl</a>
         <br />
-        [Bedrijfsnaam] · [Adres] · KvK [nummer] · btw [nummer]
+        {COMPANY.name} · {COMPANY.address} · KvK {COMPANY.kvk} · btw [nummer]
       </p>
       <p>We reageren meestal binnen [1–2] werkdagen.</p>
       <h2>Direct hulp nodig?</h2>

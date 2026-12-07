@@ -3,6 +3,13 @@
 // Langere rapportteksten staan in /lib/report-content.ts.
 
 export const SITE_NAME = "narcismecheck.nl";
+
+// Bedrijfsgegevens (footer en contactpagina)
+export const COMPANY = {
+  name: "Elvyn",
+  kvk: "42225012",
+  address: "R. Ritzemastraat 11b",
+};
 export const PRICE_LABEL = "€9,95";
 export const PRICE_CENTS = 995;
 export const QUIZ_VERSION = "1";

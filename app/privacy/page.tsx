@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { TextPage } from "@/components/ui";
+import { COMPANY } from "@/lib/site-content";
 
 export const metadata: Metadata = { title: "Privacyverklaring | narcismecheck.nl" };
 
@@ -7,7 +8,7 @@ export const metadata: Metadata = { title: "Privacyverklaring | narcismecheck.nl
 export default function PrivacyPage() {
   return (
     <TextPage title="Privacyverklaring">
-      <p>[Placeholder] Laatst bijgewerkt: [datum]. Deze privacyverklaring geldt voor narcismecheck.nl, een dienst van [bedrijfsnaam], [adres], KvK [nummer].</p>
+      <p>Laatst bijgewerkt: 7 december 2026. Deze privacyverklaring geldt voor narcismecheck.nl, een dienst van {COMPANY.name}, {COMPANY.address}, KvK {COMPANY.kvk}.</p>
       <h2>Welke gegevens verwerken we?</h2>
       <p>
         Je antwoorden op de check worden alleen in je eigen browser bewaard (localStorage). Als je het rapport koopt,
@@ -27,7 +28,11 @@ export default function PrivacyPage() {
         verwerkersafspraken. We verkopen je gegevens nooit.
       </p>
       <h2>Hoe lang bewaren we ze?</h2>
-      <p>[Placeholder: bewaartermijnen, bijv. betaalgegevens 7 jaar vanwege de fiscale bewaarplicht.]</p>
+      <p>
+        Betaalgegevens en facturen bewaren we 7 jaar, omdat de fiscale bewaarplicht dat verplicht. Je e-mailadres
+        bewaren we tot je je afmeldt voor onze e-mails. Je antwoorden op de check staan alleen in je eigen browser en
+        bij je betaling in Stripe.
+      </p>
       <h2>Je rechten</h2>
       <p>
         Je kunt je gegevens inzien, laten aanpassen of laten verwijderen. Stuur daarvoor een bericht via de

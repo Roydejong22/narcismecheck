@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
+import { COMPANY } from "@/lib/site-content";
 import { getSiteUrl } from "@/lib/site-url";
 import logo from "@/public/logo.png";
 import "./globals.css";
@@ -64,7 +65,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/voorwaarden" className="transition-colors hover:text-accent">Voorwaarden</Link>
                 <Link href="/contact" className="transition-colors hover:text-accent">Contact</Link>
               </nav>
-              <p className="tabular-nums">© {new Date().getFullYear()} narcismecheck.nl</p>
+              <div className="space-y-1 tabular-nums">
+                <p>{COMPANY.name}</p>
+                <p>{COMPANY.address}</p>
+                <p>KvK {COMPANY.kvk}</p>
+                <p>© {new Date().getFullYear()} narcismecheck.nl</p>
+              </div>
             </div>
           </div>
         </footer>

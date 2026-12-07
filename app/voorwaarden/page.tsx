@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { TextPage } from "@/components/ui";
-import { DISCLAIMER, PRICE_LABEL } from "@/lib/site-content";
+import { COMPANY, DISCLAIMER, PRICE_LABEL } from "@/lib/site-content";
 
 export const metadata: Metadata = { title: "Algemene voorwaarden | narcismecheck.nl" };
 
@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Algemene voorwaarden | narcismecheck
 export default function VoorwaardenPage() {
   return (
     <TextPage title="Algemene voorwaarden">
-      <p>[Placeholder] Deze voorwaarden gelden voor alle aankopen op narcismecheck.nl, een dienst van [bedrijfsnaam], KvK [nummer].</p>
+      <p>Deze voorwaarden gelden voor alle aankopen op narcismecheck.nl, een dienst van {COMPANY.name}, {COMPANY.address}, KvK {COMPANY.kvk}.</p>
       <h2>Het product</h2>
       <p>
         Het Narcisme Rapport is een digitaal rapport van {PRICE_LABEL} (incl. btw), dat na betaling automatisch naar het
@@ -22,7 +22,11 @@ export default function VoorwaardenPage() {
       <h2>Geen diagnose</h2>
       <p>{DISCLAIMER}</p>
       <h2>Aansprakelijkheid</h2>
-      <p>[Placeholder]</p>
+      <p>
+        Het rapport helpt je patronen te herkennen en vervangt geen professioneel advies. {COMPANY.name} is niet
+        aansprakelijk voor beslissingen die je op basis van het rapport neemt. Onze aansprakelijkheid is in alle gevallen
+        beperkt tot het bedrag dat je voor het rapport hebt betaald.
+      </p>
       <h2>Klachten</h2>
       <p>Heb je een klacht? Laat het ons weten via de contactpagina. We reageren binnen [termijn] werkdagen.</p>
     </TextPage>
