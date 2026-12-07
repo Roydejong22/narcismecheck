@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   DESIGN TOKENS – narcismecheck
+   Pas merkkleuren, radius en breedte alleen hier aan. Elke pagina en elk
+   component gebruikt deze tokens (bijv. bg-accent, text-navy, rounded-card,
+   max-w-site), zodat nieuwe pagina's automatisch dezelfde stijl krijgen.
+   ===================================================================== */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Kleuren */
+  --color-navy: #101b36; /* dominante merkkleur, koppen */
+  --color-navy-2: #172544; /* secundair donkerblauw, hover op donker */
+  --color-accent: #7957e8; /* CTA's, accenten, iconen, highlights */
+  --color-accent-hover: #6744d9; /* hover op paarse knoppen */
+  --color-accent-soft: #f0ecff; /* subtiele paarse vlakken */
+  --color-surface: #ffffff; /* achtergrond en cards */
+  --color-section: #f7f8fc; /* afwisselende sectie-achtergrond */
+  --color-ink: #20283b; /* bodytekst */
+  --color-muted: #778097; /* meta, captions, secundaire tekst */
+  --color-line: #e8eaf1; /* borders */
+
+  /* Radius */
+  --radius-btn: 10px; /* knoppen, invoervelden, rijen */
+  --radius-card: 14px; /* cards en panelen */
+
+  /* Breedte */
+  --container-site: 71.25rem; /* 1140px */
+
+  /* Beweging: één easing voor de hele site */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 160ms;
+}
+
+:root {
+  /* Hoogte van de header, inclusief de notch/statusbalk op mobiel */
+  --header-h: calc(4rem + env(safe-area-inset-top));
+}
+
+/* Vult precies de zichtbare viewport onder de header. Gebruikt svh zodat de
+   adresbalk van mobiele browsers niets wegdrukt, met vh als fallback.
+   Altijd min-height: langere inhoud mag gewoon scrollen. */
+@utility screen-fill {
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-surface text-ink antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  @apply text-navy;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
