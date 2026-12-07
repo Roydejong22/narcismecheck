@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { EMAIL_PATTERN, getStripe, STRIPE_APP_TAG } from "@/lib/server";
 import { isValidAnswerString } from "@/lib/scoring";
 import { PRICE_CENTS, QUIZ_VERSION } from "@/lib/site-content";
-import { getSiteUrl } from "@/lib/site-url";
+import { getRequestOrigin } from "@/lib/site-url";
 
 export const runtime = "nodejs";
 
@@ -28,7 +28,9 @@ export async function POST(req: Request) {
     );
   }
 
-  const siteUrl = getSiteUrl();
+  // Terug naar het domein waar de klant vandaan komt (bijv. https://narcismecheck.nl),
+  // nooit naar localhost.
+  const siteUrl = getRequestOrigin(req);
 
   try {
     const session = await getStripe().checkout.sessions.create({
